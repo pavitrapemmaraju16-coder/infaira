@@ -1,0 +1,100 @@
+{
+  "brand": "InfAIra",
+  "slogan": "Intelligent Infrastructure. AI-Ready. Future-Aligned.",
+  "hero": {
+    "title": "InfAIra Intelligent Infrastructure. AI-Ready. Future-Aligned.",
+    "subtitle": "Next-generation infrastructure powered by AI, data, and human insight. Transform from reactive to predictive to autonomous operations.",
+    "cta": {
+      "primary": "Get Started",
+      "secondary": "Learn More"
+    }
+  },
+  "about": {
+    "title": "Bridging Expertise with Intelligence",
+    "description": "InfAIra is a next-generation company that bridges consulting expertise with intelligent digital platforms to help organizations build and operate AI-ready, sustainable, and resilient infrastructure. We bring together strategy, systems integration, and operational intelligence to empower clients across smart cities, smart buildings, aviation, campuses, healthcare, and industrial portfolios.\nOur mission is to enable enterprises to move from reactive to predictive to autonomous operations, powered by AI, data, and human insight."
+  },
+  "purpose": {
+    "title": "From Strategy to Design to Operations",
+    "subtitle": "AI-Ready, Compliant, and Sustainable.",
+    "description": "InfAIra orchestrates the full transformation journey — from vision and planning, to integration and managed outcomes. We combine digital twin technologies, AI-driven analytics, and ecosystem partnerships to deliver measurable impact in performance, compliance, and sustainability.",
+    "cards": [
+      {
+        "title": "Strategy & Vision",
+        "description": "Define roadmaps and AI-readiness"
+      },
+      {
+        "title": "Integration",
+        "description": "Connect systems and platforms"
+      },
+      {
+        "title": "Managed Outcomes",
+        "description": "Deliver measurable results"
+      }
+    ]
+  },
+  "products": {
+    "title": "Comprehensive Solutions for Modern Infrastructure",
+    "items": [
+      {
+        "name": "InfAIra Advisory",
+        "tagline": "Designing the Future, Intelligently",
+        "description": "Strategy, AI-readiness, ESG, and smart infrastructure consulting. We develop roadmaps and investment strategies for operational and sustainability excellence."
+      },
+      {
+        "name": "InfAIra CVS",
+        "tagline": "Vision That Thinks",
+        "description": "Computer Vision platform using AI and deep learning to interpret camera feeds. Enables real-time detection, analytics, and insights for safety, security, and operational intelligence."
+      },
+      {
+        "name": "InfAIra Twin",
+        "tagline": "The Living Digital Twin",
+        "description": "Digital Twin platform connecting 3D models, BIM, IoT, and AI. Enables real-time monitoring, operations analytics, and predictive maintenance for cities, buildings, and facilities."
+      },
+      {
+        "name": "InfAIra Command",
+        "tagline": "Orchestrating the Intelligent Enterprise",
+        "description": "Unified Command & Control Centre combining energy, security, facilities, and sustainability insights. Real-time situational awareness and intelligent decision support."
+      },
+      {
+        "name": "InfAIra Sustain",
+        "tagline": "Measuring What Matters",
+        "description": "Real-time ESG platform tracking energy, water, carbon, and waste performance. Supports reporting for Green Mark, GRESB, and global ESG standards."
+      },
+      {
+        "name": "InfAIra Ops",
+        "tagline": "Smart FM. Smarter Outcomes.",
+        "description": "AI-enabled Smart FM and outcome-based managed services. Predictive operations, AFDD, RCA, and efficiency optimization across asset portfolios."
+      }
+    ]
+  },
+  "advantage": {
+    "title": "Your Strategic Advantage",
+    "items": [
+      {
+        "title": "End-to-End Orchestration",
+        "description": "From advisory to operations under one intelligent framework."
+      },
+      {
+        "title": "AI-Enabled Readiness",
+        "description": "Designed to unlock the power of data, machine learning, and automation."
+      },
+      {
+        "title": "Sustainability-Driven",
+        "description": "Built for compliance, efficiency, and net-zero transformation."
+      },
+      {
+        "title": "Ecosystem Collaboration",
+        "description": "Partnering with OEMs, integrators, and service providers for scalable outcomes."
+      }
+    ]
+  },
+  "era": {
+      "title": "Enabling the AI-Ready Era",
+      "subtitle": "Ready to transform your infrastructure? Let's start the conversation.",
+      "email": "sales@infaira.ai"
+  },
+  "footer": {
+      "address": "1190, 3rd Cross HAL 3rd Stage, HAL Stage 3, Bengaluru, Bengaluru Urban, Karnataka, 560075",
+      "copyright": "© 2025 InfAIra. All rights reserved."
+  }
+}

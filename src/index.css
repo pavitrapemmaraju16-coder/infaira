@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Brand Colors */
+  --color-brand-1: #077aab;
+  --color-brand-2: #016da3;
+  --color-brand-3: #0681ad;
+  --color-brand-4: #1197b9;
+  --color-brand-5: #16a3ae;
+  --color-brand-6: #17a69e;
+  --color-brand-7: #0c7996;
+  --color-brand-8: #0a517e;
+
+  /* User Brand Color Placeholder */
+  --brand-logo-color: #1197b9;
+  /* Official Brand Color - Adjust hex as needed */
+
+  /* Theme Defaults (Light & Premium) */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+
+  --text-primary: #0a517e;
+  --text-secondary: #475569;
+
+  --accent-primary: #1197b9;
+  --accent-secondary: #16a3ae;
+
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(17, 151, 185, 0.1);
+  --shadow-soft: 0 10px 40px rgba(17, 151, 185, 0.05);
+  --shadow-hover: 0 20px 50px rgba(17, 151, 185, 0.15);
+  --nav-blend: rgba(255, 255, 255, 0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  /* Account for fixed navbar height */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Global Background Removed - Moved to specific sections */
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 151, 185, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg,
+      #3e6074 0%,
+      #86c1c5 50%,
+      #4a7b91 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Tailwind-style utilities for Navbar */
+.fixed {
+  position: fixed;
+}
+
+.top-0 {
+  top: 0;
+}
+
+.left-0 {
+  left: 0;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.transition-all {
+  transition-property: all;
+}
+
+.duration-500 {
+  transition-duration: 500ms;
+}
