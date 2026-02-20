@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 
 const Advantage = ({ data }) => {
     const ref = useRef(null);
@@ -67,9 +66,8 @@ const Advantage = ({ data }) => {
                                 cursor: 'default'
                             }}
                         >
-                            <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '8px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                            <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '8px', color: 'var(--text-primary)' }}>
                                 {item.title}
-                                <ArrowRight size={20} color="var(--accent-secondary)" style={{ opacity: 0.7 }} />
                             </h3>
                             <p style={{ lineHeight: '1.6', color: 'var(--text-secondary)', fontSize: '1.05rem' }}>
                                 {item.description}

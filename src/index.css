@@ -140,3 +140,53 @@ ul {
 .duration-500 {
   transition-duration: 500ms;
 }
+
+/* ─── Products scroll-hero responsive overrides ─────────── */
+
+/* On mobile: hide right-side progress nav dots */
+@media (max-width: 640px) {
+  /* Progress nav – hide on small screens */
+  div[style*="position: fixed"][style*="right"] {
+    display: none !important;
+  }
+}
+
+/* Product section image: add hover zoom */
+#products section img:hover {
+  transform: scale(1.03);
+}
+
+/* Ensure CTA button font inherits Inter */
+#products button {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Mobile: reduce section padding, center text */
+@media (max-width: 768px) {
+  #products section {
+    padding-top: 90px !important;
+    padding-bottom: 70px !important;
+  }
+
+  /* Force single column on mobile */
+  #products section > div > div[style*="grid"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* On mobile, image always comes last */
+  #products section > div > div > div:nth-child(2) {
+    order: 2 !important;
+  }
+
+  #products section > div > div > div:nth-child(1) {
+    order: 1 !important;
+  }
+}
+
+/* Tablet tweaks */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #products section {
+    padding-top: 100px !important;
+    padding-bottom: 80px !important;
+  }
+}

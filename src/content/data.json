@@ -38,32 +38,38 @@
       {
         "name": "InfAIra Advisory",
         "tagline": "Designing the Future, Intelligently",
-        "description": "Strategy, AI-readiness, ESG, and smart infrastructure consulting. We develop roadmaps and investment strategies for operational and sustainability excellence."
+        "description": "Strategy, AI-readiness, ESG, and smart infrastructure consulting. We develop roadmaps and investment strategies for operational and sustainability excellence.",
+        "backgroundImage": "/images/advisory.jpeg"
       },
       {
         "name": "InfAIra CVS",
         "tagline": "Vision That Thinks",
-        "description": "Computer Vision platform using AI and deep learning to interpret camera feeds. Enables real-time detection, analytics, and insights for safety, security, and operational intelligence."
+        "description": "Computer Vision platform using AI and deep learning to interpret camera feeds. Enables real-time detection, analytics, and insights for safety, security, and operational intelligence.",
+        "backgroundImage": "/images/cvs.jpg"
       },
       {
         "name": "InfAIra Twin",
         "tagline": "The Living Digital Twin",
-        "description": "Digital Twin platform connecting 3D models, BIM, IoT, and AI. Enables real-time monitoring, operations analytics, and predictive maintenance for cities, buildings, and facilities."
+        "description": "Digital Twin platform connecting 3D models, BIM, IoT, and AI. Enables real-time monitoring, operations analytics, and predictive maintenance for cities, buildings, and facilities.",
+        "backgroundImage": "/images/twin.jpeg"
       },
       {
         "name": "InfAIra Command",
         "tagline": "Orchestrating the Intelligent Enterprise",
-        "description": "Unified Command & Control Centre combining energy, security, facilities, and sustainability insights. Real-time situational awareness and intelligent decision support."
+        "description": "Unified Command & Control Centre combining energy, security, facilities, and sustainability insights. Real-time situational awareness and intelligent decision support.",
+        "backgroundImage": "/images/command.jpeg"
       },
       {
         "name": "InfAIra Sustain",
         "tagline": "Measuring What Matters",
-        "description": "Real-time ESG platform tracking energy, water, carbon, and waste performance. Supports reporting for Green Mark, GRESB, and global ESG standards."
+        "description": "Real-time ESG platform tracking energy, water, carbon, and waste performance. Supports reporting for Green Mark, GRESB, and global ESG standards.",
+        "backgroundImage": "/images/sustain.jpeg"
       },
       {
         "name": "InfAIra Ops",
         "tagline": "Smart FM. Smarter Outcomes.",
-        "description": "AI-enabled Smart FM and outcome-based managed services. Predictive operations, AFDD, RCA, and efficiency optimization across asset portfolios."
+        "description": "AI-enabled Smart FM and outcome-based managed services. Predictive operations, AFDD, RCA, and efficiency optimization across asset portfolios.",
+        "backgroundImage": "/images/ops.jpeg"
       }
     ]
   },
@@ -89,12 +95,12 @@
     ]
   },
   "era": {
-      "title": "Enabling the AI-Ready Era",
-      "subtitle": "Ready to transform your infrastructure? Let's start the conversation.",
-      "email": "sales@infaira.ai"
+    "title": "Enabling the AI-Ready Era",
+    "subtitle": "Ready to transform your infrastructure? Let's start the conversation.",
+    "email": "sales@infaira.ai"
   },
   "footer": {
-      "address": "1190, 3rd Cross HAL 3rd Stage, HAL Stage 3, Bengaluru, Bengaluru Urban, Karnataka, 560075",
-      "copyright": "© 2025 InfAIra. All rights reserved."
+    "address": "1190, 3rd Cross HAL 3rd Stage, HAL Stage 3, Bengaluru, Bengaluru Urban, Karnataka, 560075",
+    "copyright": "© 2025 InfAIra. All rights reserved."
   }
 }

@@ -38,7 +38,7 @@ function App() {
         }}
       />
 
-      <Navbar />
+      <Navbar data={data} />
       <Hero data={data.hero} />
       <About data={data.about} />
       <Purpose data={data.purpose} />
