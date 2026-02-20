@@ -1,4 +1,26 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
+
+/* ── tiny responsive hook ─────────────────────────────── */
+const useIsMobile = (bp = 640) => {
+    const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth <= bp);
+    useEffect(() => {
+        const mq = window.matchMedia(`(max-width: ${bp}px)`);
+        const handler = (e) => setIsMobile(e.matches);
+        mq.addEventListener('change', handler);
+        return () => mq.removeEventListener('change', handler);
+    }, [bp]);
+    return isMobile;
+};
+const useIsTablet = () => {
+    const [isTablet, setIsTablet] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 1024 && window.innerWidth > 640);
+    useEffect(() => {
+        const mq = window.matchMedia('(max-width: 1024px) and (min-width: 641px)');
+        const handler = (e) => setIsTablet(e.matches);
+        mq.addEventListener('change', handler);
+        return () => mq.removeEventListener('change', handler);
+    }, []);
+    return isTablet;
+};
 import {
     motion,
     useInView,
@@ -28,7 +50,7 @@ const accentMap = {
     'InfAIra CVS': { from: '#0c7996', to: '#16a3ae' },
     'InfAIra Twin': { from: '#077aab', to: '#1197b9' },
     'InfAIra Command': { from: '#016da3', to: '#0a517e' },
-    'InfAIra Sustain': { from: '#17a69e', to: '#16a3ae' },
+    'InfAIra Sustain': { from: '#0c7996', to: '#1197b9' },
     'InfAIra Ops': { from: '#0681ad', to: '#077aab' },
 };
 
@@ -37,7 +59,7 @@ const fallbackGradients = {
     'InfAIra CVS': 'linear-gradient(135deg,#e8f8f9 0%,#c8eef1 100%)',
     'InfAIra Twin': 'linear-gradient(135deg,#f0f7ff 0%,#d6eaf8 100%)',
     'InfAIra Command': 'linear-gradient(135deg,#e3f2fd 0%,#bbdefb 100%)',
-    'InfAIra Sustain': 'linear-gradient(135deg,#e8f8f5 0%,#d1f2eb 100%)',
+    'InfAIra Sustain': 'linear-gradient(135deg,#e8f4fd 0%,#d1edf8 100%)',
     'InfAIra Ops': 'linear-gradient(135deg,#eaf4fb 0%,#d6eaf8 100%)',
 };
 
@@ -537,6 +559,8 @@ const DetailPanel = ({ item, onClose }) => {
 const SolutionSection = ({ item, index, total, onExplore }) => {
     const sectionRef = useRef(null);
     const imageRef = useRef(null);
+    const isMobile = useIsMobile();
+    const isTablet = useIsTablet();
 
     const isEven = index % 2 === 0;
     const Icon = iconMap[item.name] || Lightbulb;
@@ -575,11 +599,12 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
             id={`solution-${index}`}
             ref={sectionRef}
             style={{
-                minHeight: '100vh',
+                minHeight: isMobile ? 'unset' : '100vh',
+                height: isMobile ? 'auto' : undefined,
                 display: 'flex',
                 alignItems: 'center',
                 position: 'relative',
-                padding: '100px 0 80px',
+                padding: isMobile ? '80px 0 64px' : isTablet ? '100px 0 80px' : '100px 0 80px',
                 overflow: 'hidden',
                 background: index % 2 === 0 ? '#ffffff' : '#f8fafc',
             }}
@@ -592,46 +617,48 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
                     : 'radial-gradient(ellipse at 20% 50%, rgba(10,81,126,0.05) 0%, transparent 65%)',
             }} />
 
-            {/* watermark number */}
-            <div style={{
-                position: 'absolute',
-                bottom: '-0.05em',
-                [isEven ? 'right' : 'left']: '-0.02em',
-                fontSize: 'clamp(140px, 22vw, 280px)',
-                fontWeight: '900',
-                color: 'transparent',
-                WebkitTextStroke: '1px rgba(17,151,185,0.07)',
-                lineHeight: 1,
-                pointerEvents: 'none',
-                userSelect: 'none',
-                zIndex: 0,
-                letterSpacing: '-0.04em',
-            }}>
-                {padNum(index + 1)}
-            </div>
+            {/* watermark number — hide on mobile to reduce clutter */}
+            {!isMobile && (
+                <div style={{
+                    position: 'absolute',
+                    bottom: '-0.05em',
+                    [isEven ? 'right' : 'left']: '-0.02em',
+                    fontSize: 'clamp(140px, 22vw, 280px)',
+                    fontWeight: '900',
+                    color: 'transparent',
+                    WebkitTextStroke: '1px rgba(17,151,185,0.07)',
+                    lineHeight: 1,
+                    pointerEvents: 'none',
+                    userSelect: 'none',
+                    zIndex: 0,
+                    letterSpacing: '-0.04em',
+                }}>
+                    {padNum(index + 1)}
+                </div>
+            )}
 
             {/* grid */}
             <div style={{
                 maxWidth: '1200px',
                 margin: '0 auto',
-                padding: '0 clamp(24px, 5vw, 80px)',
+                padding: isMobile ? '0 20px' : '0 clamp(24px, 5vw, 80px)',
                 width: '100%',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: 'clamp(40px, 6vw, 96px)',
+                gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))',
+                gap: isMobile ? '40px' : 'clamp(40px, 6vw, 96px)',
                 alignItems: 'center',
                 position: 'relative',
                 zIndex: 1,
             }}>
                 {/* TEXT COLUMN */}
                 <motion.div
-                    style={{ y: textY, order: isEven ? 0 : 1 }}
+                    style={{ y: isMobile ? 0 : textY, order: isMobile ? 0 : (isEven ? 0 : 1) }}
                     variants={containerVariants}
                     initial="hidden"
                     animate={isInView ? 'visible' : 'hidden'}
                 >
                     {/* eyebrow */}
-                    <motion.div variants={fadeUp(0)} style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <motion.div variants={fadeUp(0)} style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '12px', justifyContent: isMobile ? 'center' : 'flex-start' }}>
                         <div style={{
                             width: '40px', height: '40px', borderRadius: '12px', flexShrink: 0,
                             background: `linear-gradient(135deg, ${accent.from}18, ${accent.to}28)`,
@@ -649,9 +676,10 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
 
                     {/* heading */}
                     <motion.h2 variants={fadeUp(0.04)} style={{
-                        fontSize: 'clamp(2.4rem, 5vw, 4rem)', fontWeight: '800',
+                        fontSize: 'clamp(2rem, 5vw, 4rem)', fontWeight: '800',
                         lineHeight: 1.1, letterSpacing: '-0.03em',
                         color: '#051e2e', marginBottom: '14px',
+                        textAlign: isMobile ? 'center' : 'left',
                     }}>
                         {item.name}
                     </motion.h2>
@@ -661,6 +689,7 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
                         height: '3px', width: '56px',
                         background: `linear-gradient(90deg, ${accent.from}, ${accent.to})`,
                         borderRadius: '2px', marginBottom: '20px',
+                        margin: isMobile ? '0 auto 20px' : undefined,
                         transformOrigin: 'left center',
                     }} />
 
@@ -668,6 +697,7 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
                     <motion.p variants={fadeUp(0.08)} style={{
                         fontSize: 'clamp(1rem, 1.6vw, 1.2rem)', fontStyle: 'italic',
                         color: accent.from, fontWeight: '500', marginBottom: '28px',
+                        textAlign: isMobile ? 'center' : 'left',
                     }}>
                         {item.tagline}
                     </motion.p>
@@ -676,8 +706,9 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
                         {paragraphs.map((para, i) => (
                             <motion.p key={i} variants={fadeUp(0.1 + i * 0.06)} style={{
-                                fontSize: 'clamp(0.95rem, 1.4vw, 1.08rem)',
+                                fontSize: 'clamp(0.9rem, 1.4vw, 1.08rem)',
                                 color: '#475569', lineHeight: '1.8', fontWeight: '400',
+                                textAlign: isMobile ? 'center' : 'left',
                             }}>
                                 {para}
                             </motion.p>
@@ -685,7 +716,7 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
                     </div>
 
                     {/* CTA */}
-                    <motion.div variants={fadeUp(0.26)}>
+                    <motion.div variants={fadeUp(0.26)} style={{ display: 'flex', justifyContent: isMobile ? 'center' : 'flex-start' }}>
                         <motion.button
                             onClick={() => onExplore(item)}
                             whileHover={{ scale: 1.04, boxShadow: `0 14px 36px ${accent.from}32` }}
@@ -693,13 +724,15 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
                             aria-label={`Explore ${item.name} in detail`}
                             style={{
                                 display: 'inline-flex', alignItems: 'center', gap: '10px',
-                                padding: '14px 32px', borderRadius: '100px',
+                                padding: isMobile ? '14px 28px' : '14px 32px',
+                                borderRadius: '100px',
                                 background: `linear-gradient(135deg, ${accent.from}, ${accent.to})`,
                                 color: '#fff', fontSize: '0.95rem', fontWeight: '600',
                                 border: 'none', cursor: 'pointer', letterSpacing: '0.02em',
                                 fontFamily: 'Inter, sans-serif',
                                 boxShadow: `0 6px 22px ${accent.from}28`,
                                 transition: 'all 0.3s cubic-bezier(0.4,0,0.2,1)',
+                                minHeight: '48px',
                             }}
                         >
                             Explore Solution
@@ -713,12 +746,12 @@ const SolutionSection = ({ item, index, total, onExplore }) => {
                     variants={imgV}
                     initial="hidden"
                     animate={isInView ? 'visible' : 'hidden'}
-                    style={{ order: isEven ? 1 : 0 }}
+                    style={{ order: isMobile ? 1 : (isEven ? 1 : 0) }}
                 >
                     <motion.div
                         ref={imageRef}
                         style={{
-                            y: imageY,
+                            y: isMobile ? 0 : imageY,
                             borderRadius: '24px',
                             overflow: 'hidden',
                             aspectRatio: '4/3',
@@ -828,6 +861,7 @@ const ProgressNav = ({ items, activeIndex, panelOpen, visible }) => {
             {visible && !panelOpen && (
                 <motion.div
                     key="prognav"
+                    className="product-dots"
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
                     exit={{ opacity: 0, x: 16, transition: { duration: 0.25 } }}
@@ -856,17 +890,17 @@ const ProgressNav = ({ items, activeIndex, panelOpen, visible }) => {
                                 title={item.name}
                                 aria-label={`Navigate to ${item.name}`}
                                 animate={{
-                                    scale: isActive ? 1 : 0.65,
-                                    opacity: isActive ? 1 : 0.35,
-                                    height: isActive ? '28px' : '10px',
+                                    scale: isActive ? 1 : 0.8,
+                                    opacity: isActive ? 1 : 0.25,
+                                    height: isActive ? '24px' : '6px',
                                 }}
-                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                                 style={{
-                                    width: '10px',
-                                    borderRadius: '5px',
+                                    width: '6px',
+                                    borderRadius: '10px',
                                     background: isActive
                                         ? `linear-gradient(180deg, ${accent.from}, ${accent.to})`
-                                        : 'rgba(10,81,126,0.35)',
+                                        : 'rgba(10,81,126,0.3)',
                                     border: 'none',
                                     cursor: 'pointer',
                                     padding: 0,

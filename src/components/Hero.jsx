@@ -48,11 +48,6 @@ const Hero = ({ data }) => {
             >
                 <h1
                     style={{
-                        fontSize: 'clamp(3rem, 5vw, 4.5rem)',
-                        fontWeight: '800',
-                        marginBottom: '32px',
-                        lineHeight: 1.1,
-                        letterSpacing: '-0.02em',
                         display: 'flex',
                         flexWrap: 'wrap',
                         justifyContent: 'center',
@@ -78,11 +73,8 @@ const Hero = ({ data }) => {
                     initial="hidden"
                     animate={isInView ? "visible" : "hidden"}
                     style={{
-                        fontSize: 'clamp(1.125rem, 1.5vw, 1.35rem)',
                         maxWidth: '750px',
                         margin: '0 auto 48px',
-                        color: 'var(--text-secondary)',
-                        fontWeight: '400'
                     }}
                 >
                     {subtitle}

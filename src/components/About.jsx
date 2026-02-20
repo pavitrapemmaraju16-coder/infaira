@@ -14,13 +14,13 @@ const About = ({ data }) => {
         <section
             id="about"
             ref={ref}
+            className="section-padding"
             style={{
                 minHeight: '80vh',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 background: 'var(--bg-primary)',
-                padding: '120px 0'
             }}
         >
             <div className="container" style={{ textAlign: 'center', maxWidth: '900px' }}>

@@ -24,8 +24,8 @@ const Purpose = ({ data }) => {
         <section
             id="purpose"
             ref={ref}
+            className="section-padding"
             style={{
-                padding: '120px 0',
                 background: 'var(--bg-secondary)',
                 position: 'relative'
             }}

@@ -23,14 +23,14 @@ const Advantage = ({ data }) => {
         <section
             id="advantage"
             ref={ref}
+            className="section-padding"
             style={{
-                padding: '120px 0',
                 background: 'var(--bg-secondary)',
                 position: 'relative',
                 overflow: 'hidden'
             }}
         >
-            <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '80px', alignItems: 'center' }}>
+            <div className="container hero-layout">
 
                 {/* Left Side - slide from left */}
                 <motion.div
@@ -38,7 +38,7 @@ const Advantage = ({ data }) => {
                     initial="hidden"
                     animate={isInView ? "visible" : "hidden"}
                 >
-                    <h2 className="text-gradient" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: '800', marginBottom: '32px', lineHeight: 1.1 }}>
+                    <h2 className="text-gradient" style={{ marginBottom: '32px' }}>
                         {data.title}
                     </h2>
                     <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)', maxWidth: '500px' }}>

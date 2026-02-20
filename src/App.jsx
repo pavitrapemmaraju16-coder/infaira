@@ -6,6 +6,7 @@ import Purpose from './components/Purpose.jsx';
 import Products from './components/Products.jsx';
 import Advantage from './components/Advantage.jsx';
 import Cta from './components/Cta.jsx';
+import Partners from './components/Partners.jsx';
 import Footer from './components/Footer.jsx';
 import data from './content/data.json';
 import './index.css';
@@ -45,6 +46,7 @@ function App() {
       <Products data={data.products} />
       <Advantage data={data.advantage} />
       <Cta data={data.era} />
+      <Partners />
       <Footer data={data.footer} />
     </div>
   );
